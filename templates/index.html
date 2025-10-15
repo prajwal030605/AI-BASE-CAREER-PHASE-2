@@ -1,0 +1,242 @@
+{% extends "base.html" %}
+
+{% block title %}Home - Student Career Recommendation System{% endblock %}
+
+{% block content %}
+<!-- Hero Section -->
+<section class="hero-section">
+    <div class="container">
+        <div class="row align-items-center">
+            <div class="col-lg-6">
+                <h1 class="display-4 fw-bold mb-4">
+                    Find Your Perfect Career Path
+                </h1>
+                <p class="lead mb-4">
+                    Get personalized career recommendations based on your skills, interests, 
+                    and academic performance using advanced machine learning algorithms.
+                </p>
+                <div class="d-flex gap-3">
+                    <a href="{{ url_for('add_student_form') }}" class="btn btn-light btn-lg">
+                        <i class="fas fa-user-plus me-2"></i>Get Started
+                    </a>
+                    <a href="{{ url_for('view_recommendations') }}" class="btn btn-outline-light btn-lg">
+                        <i class="fas fa-lightbulb me-2"></i>View Recommendations
+                    </a>
+                </div>
+            </div>
+            <div class="col-lg-6 text-center">
+                <i class="fas fa-chart-line" style="font-size: 8rem; opacity: 0.3;"></i>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Features Section -->
+<section class="py-5">
+    <div class="container">
+        <div class="row text-center mb-5">
+            <div class="col-12">
+                <h2 class="display-5 fw-bold">How It Works</h2>
+                <p class="lead text-muted">Our AI-powered system analyzes your profile to suggest the best career matches</p>
+            </div>
+        </div>
+        
+        <div class="row g-4">
+            <div class="col-md-4">
+                <div class="card h-100 text-center p-4">
+                    <div class="card-body">
+                        <i class="fas fa-user-edit feature-icon"></i>
+                        <h5 class="card-title">1. Create Profile</h5>
+                        <p class="card-text">
+                            Add your skills, interests, and academic information to create a comprehensive profile.
+                        </p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="col-md-4">
+                <div class="card h-100 text-center p-4">
+                    <div class="card-body">
+                        <i class="fas fa-brain feature-icon"></i>
+                        <h5 class="card-title">2. AI Analysis</h5>
+                        <p class="card-text">
+                            Our TF-IDF and cosine similarity algorithms analyze your profile against career databases.
+                        </p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="col-md-4">
+                <div class="card h-100 text-center p-4">
+                    <div class="card-body">
+                        <i class="fas fa-target feature-icon"></i>
+                        <h5 class="card-title">3. Get Recommendations</h5>
+                        <p class="card-text">
+                            Receive personalized career recommendations with similarity scores and detailed insights.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Technology Section -->
+<section class="py-5 bg-light">
+    <div class="container">
+        <div class="row text-center mb-5">
+            <div class="col-12">
+                <h2 class="display-5 fw-bold">Powered by Advanced Technology</h2>
+                <p class="lead text-muted">Built with cutting-edge machine learning and web technologies</p>
+            </div>
+        </div>
+        
+        <div class="row g-4">
+            <div class="col-md-3 col-sm-6">
+                <div class="text-center">
+                    <i class="fab fa-python feature-icon"></i>
+                    <h6>Python & Flask</h6>
+                    <p class="text-muted small">Robust backend framework</p>
+                </div>
+            </div>
+            
+            <div class="col-md-3 col-sm-6">
+                <div class="text-center">
+                    <i class="fas fa-chart-bar feature-icon"></i>
+                    <h6>TF-IDF Vectorization</h6>
+                    <p class="text-muted small">Text analysis and processing</p>
+                </div>
+            </div>
+            
+            <div class="col-md-3 col-sm-6">
+                <div class="text-center">
+                    <i class="fas fa-project-diagram feature-icon"></i>
+                    <h6>Cosine Similarity</h6>
+                    <p class="text-muted small">Advanced matching algorithms</p>
+                </div>
+            </div>
+            
+            <div class="col-md-3 col-sm-6">
+                <div class="text-center">
+                    <i class="fas fa-database feature-icon"></i>
+                    <h6>SQLite Database</h6>
+                    <p class="text-muted small">Reliable data storage</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Quick Actions Section -->
+<section class="py-5">
+    <div class="container">
+        <div class="row text-center mb-5">
+            <div class="col-12">
+                <h2 class="display-5 fw-bold">Quick Actions</h2>
+                <p class="lead text-muted">Get started with these common tasks</p>
+            </div>
+        </div>
+        
+        <div class="row g-4">
+            <div class="col-md-6">
+                <div class="card h-100">
+                    <div class="card-body text-center p-4">
+                        <i class="fas fa-user-plus feature-icon"></i>
+                        <h5 class="card-title">Add New Student</h5>
+                        <p class="card-text">
+                            Register a new student in the system to start generating career recommendations.
+                        </p>
+                        <a href="{{ url_for('add_student_form') }}" class="btn btn-primary">
+                            <i class="fas fa-plus me-2"></i>Add Student
+                        </a>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="col-md-6">
+                <div class="card h-100">
+                    <div class="card-body text-center p-4">
+                        <i class="fas fa-users feature-icon"></i>
+                        <h5 class="card-title">View All Students</h5>
+                        <p class="card-text">
+                            Browse through all registered students and their information.
+                        </p>
+                        <a href="{{ url_for('students_page') }}" class="btn btn-outline-primary">
+                            <i class="fas fa-list me-2"></i>View Students
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- System Stats Section -->
+<section class="py-5 bg-light">
+    <div class="container">
+        <div class="row text-center">
+            <div class="col-12">
+                <h2 class="display-5 fw-bold mb-4">System Statistics</h2>
+                <div class="row g-4" id="stats-container">
+                    <div class="col-md-4">
+                        <div class="card">
+                            <div class="card-body text-center">
+                                <i class="fas fa-users feature-icon"></i>
+                                <h3 class="fw-bold" id="student-count">-</h3>
+                                <p class="text-muted">Total Students</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="col-md-4">
+                        <div class="card">
+                            <div class="card-body text-center">
+                                <i class="fas fa-lightbulb feature-icon"></i>
+                                <h3 class="fw-bold" id="recommendation-count">-</h3>
+                                <p class="text-muted">Recommendations Generated</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="col-md-4">
+                        <div class="card">
+                            <div class="card-body text-center">
+                                <i class="fas fa-briefcase feature-icon"></i>
+                                <h3 class="fw-bold" id="career-count">-</h3>
+                                <p class="text-muted">Available Careers</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+$(document).ready(function() {
+    // Load system statistics
+    loadSystemStats();
+    
+    function loadSystemStats() {
+        $.ajax({
+            url: '/api/stats',
+            method: 'GET',
+            success: function(response) {
+                if (response.success) {
+                    const stats = response.stats;
+                    $('#student-count').text(stats.database.student_count || 0);
+                    $('#recommendation-count').text(stats.database.recommendation_count || 0);
+                    $('#career-count').text(stats.recommendation_system.total_careers || 0);
+                }
+            },
+            error: function() {
+                console.log('Could not load system statistics');
+            }
+        });
+    }
+});
+</script>
+{% endblock %}

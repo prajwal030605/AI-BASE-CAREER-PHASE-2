@@ -1,0 +1,62 @@
+# Student Career Recommendation System
+# Requirements file for Python dependencies
+
+# Web Framework
+Flask==2.3.3
+Werkzeug==2.3.7
+
+# Data Processing and Machine Learning
+pandas==2.1.1
+numpy==1.24.3
+scikit-learn==1.3.0
+
+# BERT-based embeddings and deep learning (pinned for compatibility)
+sentence-transformers==2.2.2
+transformers==4.33.2
+tokenizers==0.13.3
+huggingface-hub==0.16.4
+# CPU-only is fine; torch 2.0.1 works well across platforms
+torch==2.0.1
+
+# Database
+# SQLite is included with Python standard library
+supabase==2.18.1
+
+# Configuration
+python-dotenv==1.1.1
+
+# Additional utilities
+python-dateutil==2.8.2
+pytz==2023.3
+
+# Development and Testing (optional)
+pytest==7.4.2
+pytest-flask==1.2.0
+
+# Security
+MarkupSafe==2.1.3
+Jinja2==3.1.2
+
+# Logging (included with Python standard library)
+# logging
+
+# JSON handling (included with Python standard library)
+# json
+
+# Regular expressions (included with Python standard library)
+# re
+
+# File operations (included with Python standard library)
+# os, pickle
+
+# Type hints (included with Python standard library)
+# typing
+
+# Date and time (included with Python standard library)
+# datetime
+
+# HTTP requests (for frontend AJAX calls)
+# requests (optional, for testing API endpoints)
+
+# Note: This project uses Python 3.8+ features
+# Make sure you have Python 3.8 or higher installed

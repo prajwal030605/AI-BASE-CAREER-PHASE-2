@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>API Test</title>
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+</head>
+<body>
+    <h1>API Test Page</h1>
+    <button onclick="testAPI()">Click to Test API</button>
+    <div id="result"></div>
+    <select id="studentSelect">
+        <option value="">Choose a student...</option>
+    </select>
+    
+    <script>
+        function testAPI() {
+            console.log('Testing API...');
+            $.ajax({
+                url: '/api/students',
+                method: 'GET',
+                success: function(response) {
+                    console.log('Success:', response);
+                    document.getElementById('result').innerHTML = '<pre>' + JSON.stringify(response, null, 2) + '</pre>';
+                    
+                    if (response.success && response.students) {
+                        const select = $('#studentSelect');
+                        select.empty();
+                        select.append('<option value="">Choose a student...</option>');
+                        response.students.forEach(function(student) {
+                            select.append('<option value="' + student.student_id + '">' + student.name + ' (' + student.email + ')</option>');
+                        });
+                        alert('Added ' + response.students.length + ' students to dropdown');
+                    }
+                },
+                error: function(xhr, status, error) {
+                    console.error('Error:', status, error);
+                    document.getElementById('result').innerHTML = '<p style="color:red;">Error: ' + error + '</p>';
+                }
+            });
+        }
+        
+        // Auto-run on page load
+        $(document).ready(function() {
+            testAPI();
+        });
+    </script>
+</body>
+</html>

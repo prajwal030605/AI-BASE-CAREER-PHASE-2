@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Debug Test</title>
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+</head>
+<body>
+    <h1>Debug Test</h1>
+    <select id="studentSelect">
+        <option value="">Choose a student...</option>
+    </select>
+    <div id="debug"></div>
+    
+    <script>
+        $(document).ready(function() {
+            console.log('Document ready, jQuery version:', $.fn.jquery);
+            console.log('Student select element:', $('#studentSelect').length);
+            
+            // Test API call
+            $.ajax({
+                url: '/api/students',
+                method: 'GET',
+                success: function(response) {
+                    console.log('API Response:', response);
+                    $('#debug').html('<pre>' + JSON.stringify(response, null, 2) + '</pre>');
+                    
+                    if (response.success) {
+                        const select = $('#studentSelect');
+                        select.empty();
+                        select.append('<option value="">Choose a student...</option>');
+                        
+                        response.students.forEach(function(student) {
+                            select.append(`<option value="${student.student_id}">${student.name} (${student.email})</option>`);
+                        });
+                    }
+                },
+                error: function(xhr, status, error) {
+                    console.error('AJAX Error:', status, error);
+                    $('#debug').html('<p style="color: red;">Error: ' + error + '</p>');
+                }
+            });
+        });
+    </script>
+</body>
+</html>
+
+
+

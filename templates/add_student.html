@@ -1,0 +1,318 @@
+{% extends "base.html" %}
+
+{% block title %}Add Student - Student Career Recommendation System{% endblock %}
+
+{% block content %}
+<div class="container py-5">
+    <div class="row justify-content-center">
+        <div class="col-lg-8">
+            <div class="card">
+                <div class="card-header bg-primary text-white">
+                    <h3 class="card-title mb-0">
+                        <i class="fas fa-user-plus me-2"></i>Add New Student
+                    </h3>
+                </div>
+                <div class="card-body p-4">
+                    <form id="addStudentForm">
+                        <div class="row">
+                            <div class="col-md-6">
+                                <div class="mb-3">
+                                    <label for="name" class="form-label">
+                                        <i class="fas fa-user me-1"></i>Full Name *
+                                    </label>
+                                    <input type="text" class="form-control" id="name" name="name" required>
+                                    <div class="form-text">Enter the student's full name</div>
+                                </div>
+                            </div>
+                            
+                            <div class="col-md-6">
+                                <div class="mb-3">
+                                    <label for="email" class="form-label">
+                                        <i class="fas fa-envelope me-1"></i>Email Address *
+                                    </label>
+                                    <input type="email" class="form-control" id="email" name="email" required>
+                                    <div class="form-text">Must be a valid email address</div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="row">
+                            <div class="col-md-6">
+                                <div class="mb-3">
+                                    <label for="academic_score" class="form-label">
+                                        <i class="fas fa-chart-line me-1"></i>Academic Score *
+                                    </label>
+                                    <input type="number" class="form-control" id="academic_score" name="academic_score" 
+                                           min="0" max="100" step="0.1" required>
+                                    <div class="form-text">Score between 0 and 100</div>
+                                </div>
+                            </div>
+                            
+                            <div class="col-md-6">
+                                <div class="mb-3">
+                                    <label class="form-label">
+                                        <i class="fas fa-info-circle me-1"></i>Academic Score Guide
+                                    </label>
+                                    <div class="form-text">
+                                        <small>
+                                            <strong>90-100:</strong> Excellent<br>
+                                            <strong>80-89:</strong> Very Good<br>
+                                            <strong>70-79:</strong> Good<br>
+                                            <strong>60-69:</strong> Satisfactory<br>
+                                            <strong>Below 60:</strong> Needs Improvement
+                                        </small>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="mb-3">
+                            <label for="skills" class="form-label">
+                                <i class="fas fa-tools me-1"></i>Skills *
+                            </label>
+                            <textarea class="form-control" id="skills" name="skills" rows="3" 
+                                      placeholder="e.g., Python, Machine Learning, Data Analysis, SQL, Web Development" required></textarea>
+                            <div class="form-text">
+                                Enter skills separated by commas. Be specific and include technical skills, soft skills, and tools you know.
+                            </div>
+                        </div>
+                        
+                        <div class="mb-3">
+                            <label for="interests" class="form-label">
+                                <i class="fas fa-heart me-1"></i>Interests *
+                            </label>
+                            <textarea class="form-control" id="interests" name="interests" rows="3" 
+                                      placeholder="e.g., Technology, Research, Problem Solving, Innovation, Data Science" required></textarea>
+                            <div class="form-text">
+                                Enter your interests and passions separated by commas. Include both professional and personal interests.
+                            </div>
+                        </div>
+                        
+                        <div class="d-grid gap-2 d-md-flex justify-content-md-end">
+                            <button type="button" class="btn btn-outline-secondary me-md-2" onclick="clearForm()">
+                                <i class="fas fa-eraser me-1"></i>Clear Form
+                            </button>
+                            <button type="submit" class="btn btn-primary">
+                                <i class="fas fa-save me-1"></i>Add Student
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+            
+            <!-- Sample Data Section -->
+            <div class="card mt-4">
+                <div class="card-header">
+                    <h5 class="card-title mb-0">
+                        <i class="fas fa-lightbulb me-2"></i>Sample Data
+                    </h5>
+                </div>
+                <div class="card-body">
+                    <p class="text-muted">Need help filling out the form? Here are some examples:</p>
+                    
+                    <div class="row">
+                        <div class="col-md-6">
+                            <h6>Sample Skills:</h6>
+                            <ul class="list-unstyled">
+                                <li><i class="fas fa-check text-success me-1"></i>Python, JavaScript, SQL</li>
+                                <li><i class="fas fa-check text-success me-1"></i>Machine Learning, Data Analysis</li>
+                                <li><i class="fas fa-check text-success me-1"></i>Web Development, React, Node.js</li>
+                                <li><i class="fas fa-check text-success me-1"></i>Communication, Leadership</li>
+                            </ul>
+                        </div>
+                        
+                        <div class="col-md-6">
+                            <h6>Sample Interests:</h6>
+                            <ul class="list-unstyled">
+                                <li><i class="fas fa-check text-success me-1"></i>Technology, Innovation</li>
+                                <li><i class="fas fa-check text-success me-1"></i>Problem Solving, Research</li>
+                                <li><i class="fas fa-check text-success me-1"></i>Data Science, AI</li>
+                                <li><i class="fas fa-check text-success me-1"></i>User Experience, Design</li>
+                            </ul>
+                        </div>
+                    </div>
+                    
+                    <button type="button" class="btn btn-outline-primary btn-sm" onclick="fillSampleData()">
+                        <i class="fas fa-magic me-1"></i>Fill Sample Data
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Loading Modal -->
+<div class="modal fade" id="loadingModal" tabindex="-1" data-bs-backdrop="static" data-bs-keyboard="false">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+            <div class="modal-body text-center p-4">
+                <div class="spinner-border text-primary mb-3" role="status">
+                    <span class="visually-hidden">Loading...</span>
+                </div>
+                <h5>Adding Student...</h5>
+                <p class="text-muted">Please wait while we process your request.</p>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+$(document).ready(function() {
+    // Form submission handler
+    $('#addStudentForm').on('submit', function(e) {
+        e.preventDefault();
+        
+        // Validate form
+        if (!validateForm()) {
+            return;
+        }
+        
+        // Show loading modal
+        $('#loadingModal').modal('show');
+        
+        // Prepare form data
+        const formData = {
+            name: $('#name').val().trim(),
+            email: $('#email').val().trim().toLowerCase(),
+            academic_score: parseFloat($('#academic_score').val()),
+            skills: $('#skills').val().trim(),
+            interests: $('#interests').val().trim()
+        };
+        
+        // Submit form
+        $.ajax({
+            url: '/api/add_student',
+            method: 'POST',
+            contentType: 'application/json',
+            data: JSON.stringify(formData),
+            success: function(response) {
+                $('#loadingModal').modal('hide');
+                
+                if (response.success) {
+                    showAlert(
+                        `Student "${response.data.name}" added successfully! Student ID: ${response.student_id}`,
+                        'success'
+                    );
+                    
+                    // Clear form
+                    clearForm();
+                    
+                    // Redirect to recommendations page after 2 seconds
+                    setTimeout(function() {
+                        window.location.href = '/view_recommendations';
+                    }, 2000);
+                } else {
+                    showAlert(response.error, 'danger');
+                }
+            },
+            error: function(xhr) {
+                $('#loadingModal').modal('hide');
+                
+                let errorMessage = 'An error occurred while adding the student.';
+                
+                if (xhr.responseJSON && xhr.responseJSON.error) {
+                    errorMessage = xhr.responseJSON.error;
+                }
+                
+                showAlert(errorMessage, 'danger');
+            }
+        });
+    });
+    
+    // Real-time validation
+    $('#email').on('blur', function() {
+        const email = $(this).val();
+        if (email && !isValidEmail(email)) {
+            $(this).addClass('is-invalid');
+            if (!$(this).next('.invalid-feedback').length) {
+                $(this).after('<div class="invalid-feedback">Please enter a valid email address.</div>');
+            }
+        } else {
+            $(this).removeClass('is-invalid');
+            $(this).next('.invalid-feedback').remove();
+        }
+    });
+    
+    $('#academic_score').on('input', function() {
+        const score = parseFloat($(this).val());
+        if (score < 0 || score > 100) {
+            $(this).addClass('is-invalid');
+            if (!$(this).next('.invalid-feedback').length) {
+                $(this).after('<div class="invalid-feedback">Score must be between 0 and 100.</div>');
+            }
+        } else {
+            $(this).removeClass('is-invalid');
+            $(this).next('.invalid-feedback').remove();
+        }
+    });
+});
+
+function validateForm() {
+    let isValid = true;
+    
+    // Check required fields
+    const requiredFields = ['name', 'email', 'academic_score', 'skills', 'interests'];
+    requiredFields.forEach(function(field) {
+        const element = $('#' + field);
+        if (!element.val() || element.val().trim() === '') {
+            element.addClass('is-invalid');
+            isValid = false;
+        } else {
+            element.removeClass('is-invalid');
+        }
+    });
+    
+    // Validate email
+    const email = $('#email').val();
+    if (email && !isValidEmail(email)) {
+        $('#email').addClass('is-invalid');
+        isValid = false;
+    }
+    
+    // Validate academic score
+    const score = parseFloat($('#academic_score').val());
+    if (isNaN(score) || score < 0 || score > 100) {
+        $('#academic_score').addClass('is-invalid');
+        isValid = false;
+    }
+    
+    // Validate skills and interests length
+    if ($('#skills').val().trim().length < 3) {
+        $('#skills').addClass('is-invalid');
+        isValid = false;
+    }
+    
+    if ($('#interests').val().trim().length < 3) {
+        $('#interests').addClass('is-invalid');
+        isValid = false;
+    }
+    
+    if (!isValid) {
+        showAlert('Please fill in all required fields correctly.', 'warning');
+    }
+    
+    return isValid;
+}
+
+function isValidEmail(email) {
+    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+    return emailRegex.test(email);
+}
+
+function clearForm() {
+    $('#addStudentForm')[0].reset();
+    $('.form-control').removeClass('is-invalid');
+    $('.invalid-feedback').remove();
+}
+
+function fillSampleData() {
+    $('#name').val('John Doe');
+    $('#email').val('john.doe@example.com');
+    $('#academic_score').val('85.5');
+    $('#skills').val('Python, Machine Learning, Data Analysis, SQL, Statistics, Problem Solving');
+    $('#interests').val('Technology, Research, Artificial Intelligence, Data Science, Innovation');
+}
+</script>
+{% endblock %}

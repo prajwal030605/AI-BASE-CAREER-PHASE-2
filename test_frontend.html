@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Test Frontend</title>
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+</head>
+<body>
+    <h1>Test Frontend API Call</h1>
+    <div id="result"></div>
+    <button onclick="testAPI()">Test API</button>
+    
+    <script>
+        function testAPI() {
+            console.log('Testing API call...');
+            $.ajax({
+                url: 'http://localhost:8080/api/students',
+                method: 'GET',
+                success: function(response) {
+                    console.log('API Response:', response);
+                    $('#result').html('<pre>' + JSON.stringify(response, null, 2) + '</pre>');
+                },
+                error: function(xhr, status, error) {
+                    console.error('API Error:', status, error);
+                    $('#result').html('<p style="color: red;">Error: ' + error + '</p>');
+                }
+            });
+        }
+    </script>
+</body>
+</html>
+
+
+
